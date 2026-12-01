@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir Sederhana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Kasir Sederhana</h1>
+    <p>Pilih barang, atur jumlah, lalu bayar.</p>
+  </header>
+
+  <p id="status" class="status"></p>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Daftar Barang</h2>
+      <div id="daftar-barang" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Keranjang</h2>
+      <div id="keranjang"></div>
+      <p id="info-diskon" class="hint"></p>
+
+      <dl class="ringkasan">
+        <div><dt>Total</dt><dd id="total">Rp0</dd></div>
+        <div><dt>Diskon</dt><dd id="diskon">Rp0</dd></div>
+        <div class="besar"><dt>Total Bayar</dt><dd id="total-bayar">Rp0</dd></div>
+      </dl>
+
+      <label for="uang">Uang dibayar (Rp)</label>
+      <input id="uang" type="number" min="0" step="1000" placeholder="Contoh: 50000">
+      <p class="kembalian">Kembalian: <strong id="kembalian">Rp0</strong></p>
+      <p id="pesan" class="error"></p>
+
+      <div class="aksi">
+        <button id="btn-kosongkan" class="sekunder">Kosongkan</button>
+        <button id="btn-bayar" class="utama" disabled>Bayar</button>
+      </div>
+    </section>
+
+    <section class="panel riwayat">
+      <h2>Riwayat Transaksi (tersimpan di MySQL)</h2>
+      <div id="riwayat"></div>
+    </section>
+  </main>
+
+  <dialog id="struk">
+    <pre id="struk-isi"></pre>
+    <button id="btn-baru" class="utama">Transaksi Baru</button>
+  </dialog>
+
+  <!-- Urutan penting: logika dulu, baru tampilan -->
+  <script src="kasir.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

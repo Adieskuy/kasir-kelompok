@@ -1,0 +1,54 @@
+:root {
+  --ink: #111827; --mute: #6b7280; --soft: #f3f4f6; --line: #e5e7eb;
+  --accent: #f05032; --ok: #0f766e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; }
+.top { padding: 28px 32px 8px; max-width: 1000px; margin: 0 auto; }
+.top h1 { margin: 0; font-size: 28px; }
+.top p { margin: 4px 0 0; color: var(--mute); }
+.layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; max-width: 1000px; margin: 16px auto 40px; padding: 0 32px; }
+.panel { background: var(--soft); border-radius: 14px; padding: 22px; }
+.panel h2 { margin: 0 0 14px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+/* Daftar barang */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 12px; text-align: left; cursor: pointer; font: inherit; transition: transform .1s, border-color .1s; }
+.item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.item .nm { display: block; font-weight: 600; }
+.item .hg { display: block; margin-top: 6px; color: var(--mute); font-size: 14px; }
+
+/* Keranjang */
+.kosong { color: var(--mute); padding: 18px 0; }
+.baris { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); gap: 8px; }
+.baris .info small { display: block; color: var(--mute); }
+.qty { display: flex; align-items: center; gap: 8px; }
+.qty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 16px; }
+.hint { color: var(--ok); font-size: 14px; min-height: 20px; margin: 10px 0 0; }
+
+/* Ringkasan */
+.ringkasan { margin: 8px 0 16px; }
+.ringkasan div { display: flex; justify-content: space-between; padding: 4px 0; }
+.ringkasan dt, .ringkasan dd { margin: 0; }
+.ringkasan .besar { font-size: 20px; font-weight: 700; padding-top: 10px; }
+label { display: block; font-size: 14px; color: var(--mute); margin-bottom: 6px; }
+input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.kembalian { margin: 10px 0 0; }
+.error { color: var(--accent); font-size: 14px; min-height: 20px; margin: 6px 0 0; }
+
+/* Tombol */
+.aksi { display: flex; gap: 10px; margin-top: 8px; }
+button.utama, button.sekunder { flex: 1; padding: 12px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid var(--ink); }
+button.utama { background: var(--ink); color: #fff; }
+button.sekunder { background: #fff; color: var(--ink); }
+button:disabled { opacity: .35; cursor: not-allowed; }
+
+.status { max-width: 1000px; margin: 0 auto; padding: 0 32px; color: var(--accent); }
+.riwayat { grid-column: 1 / -1; }
+
+/* Struk */
+dialog { border: none; border-radius: 14px; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(17,24,39,.5); }
+dialog pre { font-family: "Courier New", monospace; font-size: 14px; margin: 0 0 16px; }
+
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; padding: 0 16px; } .top { padding: 20px 16px 0; } }

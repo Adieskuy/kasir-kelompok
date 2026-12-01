@@ -1,0 +1,14 @@
+{
+  "name": "kasir-sederhana",
+  "version": "2.0.0",
+  "description": "Kasir Sederhana dengan MySQL - proyek praktik Git untuk mata kuliah Testing dan Implementasi Sistem",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.9.7"
+  },
+  "license": "ISC"
+}
