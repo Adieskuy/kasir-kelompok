@@ -44,6 +44,7 @@ button.sekunder { background: #fff; color: var(--ink); }
 button:disabled { opacity: .35; cursor: not-allowed; }
 
 .status { max-width: 1000px; margin: 0 auto; padding: 0 32px; color: var(--accent); }
+.status.info { color: var(--ok); }
 .riwayat { grid-column: 1 / -1; }
 
 /* Struk */

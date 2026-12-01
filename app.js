@@ -1,6 +1,7 @@
 /* Tampilan Kasir Sederhana. Memakai fungsi dari kasir.js dan API dari server (MySQL) */
 let keranjang = [];
 let hargaBarang = {};   // { nama: harga }, diambil dari database
+let modeDemo = false;   // true jika server/MySQL tidak ditemukan (mis. di GitHub Pages)
 const $ = (id) => document.getElementById(id);
 const judul = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -14,21 +15,33 @@ async function panggilApi(url, opsi) {
 // ==============================================================
 // BAGIAN 1: DAFTAR BARANG (dari database)
 // ==============================================================
+function tampilkanBarang(daftar) {
+  hargaBarang = {};
+  daftar.forEach((b) => { hargaBarang[b.nama] = b.harga; });
+  $("daftar-barang").innerHTML = daftar.map((b) =>
+    `<button class="item" data-nama="${b.nama}">
+       <span class="nm">${judul(b.nama)}</span>
+       <span class="hg">${formatRupiah(b.harga)}</span>
+     </button>`).join("");
+}
+
 async function muatBarang() {
   try {
-    const daftar = await panggilApi("/api/barang");
-    hargaBarang = {};
-    daftar.forEach((b) => { hargaBarang[b.nama] = b.harga; });
-    $("daftar-barang").innerHTML = daftar.map((b) =>
-      `<button class="item" data-nama="${b.nama}">
-         <span class="nm">${judul(b.nama)}</span>
-         <span class="hg">${formatRupiah(b.harga)}</span>
-       </button>`).join("");
+    tampilkanBarang(await panggilApi("/api/barang"));
     $("status").textContent = "";
   } catch (e) {
-    $("status").textContent = "Gagal memuat barang: " + e.message +
-      " (jalankan lewat 'npm run dev' dan pastikan MySQL menyala)";
+    aktifkanModeDemo();
   }
+}
+
+// Mode demo: dipakai jika server tidak ada (contoh: GitHub Pages).
+// Barang memakai data contoh di kasir.js, riwayat disimpan di browser (localStorage).
+function aktifkanModeDemo() {
+  modeDemo = true;
+  tampilkanBarang(Object.entries(BARANG).map(([nama, harga]) => ({ nama, harga })));
+  $("status").className = "status info";
+  $("status").textContent = "Mode demo: server MySQL tidak ditemukan. Data barang contoh dipakai dan riwayat disimpan di browser ini saja.";
+  $("judul-riwayat").textContent = "Riwayat Transaksi (mode demo, tersimpan di browser)";
 }
 
 // ==============================================================
@@ -92,9 +105,26 @@ function renderPembayaran(totalBayar) {
     ? "Uang kurang " + formatRupiah(totalBayar - uang) : "";
 }
 
+function bacaRiwayatLokal() {
+  try { return JSON.parse(localStorage.getItem("riwayat-kasir") || "[]"); } catch (e) { return []; }
+}
+
+function simpanTransaksiLokal() {
+  const total = hitungTotal(keranjang, hargaBarang);
+  const diskon = hitungDiskon(total);
+  const uang = Number($("uang").value);
+  const kembalian = hitungKembalian(total - diskon, uang);
+  const riwayat = bacaRiwayatLokal();
+  const id = (riwayat.length ? riwayat[0].id : 0) + 1;
+  const waktu = new Date().toISOString();
+  riwayat.unshift({ id, waktu, total_bayar: total - diskon });
+  try { localStorage.setItem("riwayat-kasir", JSON.stringify(riwayat.slice(0, 5))); } catch (e) { /* abaikan */ }
+  return { id, total, diskon, totalBayar: total - diskon, uang, kembalian, waktu };
+}
+
 async function prosesBayar() {
   try {
-    const t = await panggilApi("/api/transaksi", {
+    const t = modeDemo ? simpanTransaksiLokal() : await panggilApi("/api/transaksi", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ items: keranjang, uang: Number($("uang").value) }),
@@ -120,7 +150,7 @@ async function prosesBayar() {
 
 async function muatRiwayat() {
   try {
-    const daftar = await panggilApi("/api/transaksi");
+    const daftar = modeDemo ? bacaRiwayatLokal() : await panggilApi("/api/transaksi");
     $("riwayat").innerHTML = daftar.length === 0
       ? '<p class="kosong">Belum ada transaksi.</p>'
       : daftar.map((r) => `<div class="baris"><span>No. ${r.id} &middot; ${new Date(r.waktu).toLocaleString("id-ID")}</span><strong>${formatRupiah(r.total_bayar)}</strong></div>`).join("");
@@ -157,6 +187,5 @@ $("btn-kosongkan").addEventListener("click", transaksiBaru);
 $("btn-bayar").addEventListener("click", prosesBayar);
 $("btn-baru").addEventListener("click", transaksiBaru);
 
-muatBarang();
-muatRiwayat();
+muatBarang().then(muatRiwayat);
 render();
