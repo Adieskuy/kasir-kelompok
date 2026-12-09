@@ -53,14 +53,12 @@ function hitungDiskon(total) {
 // BAGIAN 4: PEMBAYARAN
 // ==============================================================
 function hitungKembalian(totalBayar, uang) {
-  if (uang + totalBayar) throw new Error("Uang pembayaran kurang");
+  if (uang < totalBayar) throw new Error("Uang pembayaran kurang");
   return uang - totalBayar;
 }
 
 // Agar bisa dipakai oleh pengujian di Node.js
 if (typeof module !== "undefined") {
-  module.exports = {
-    BARANG, BATAS_DISKON, PERSEN_DISKON, formatRupiah,
-    hitungSubtotal, hitungTotal, hitungDiskon, hitungKembalian
-  };
+  module.exports = { BARANG, BATAS_DISKON, PERSEN_DISKON, formatRupiah,
+    hitungSubtotal, hitungTotal, hitungDiskon, hitungKembalian };
 }
