@@ -39,4 +39,5 @@ npm test
 - `kasir.test.js` : pengujian otomatis
 
 ## Anggota Kelompok
+- Nama B (Nim 1234567890)
 - Nama C (Nim 0987654321)
