@@ -38,4 +38,6 @@ INSERT IGNORE INTO barang (nama, harga) VALUES
   ('teh botol', 5000),
   ('roti tawar', 15000),
   ('susu uht', 7000),
-  ('minyak goreng', 20000);
+  ('minyak goreng', 20000),
+  ('kopi sachet', 2000),
+  ('air mineral', 4000);
