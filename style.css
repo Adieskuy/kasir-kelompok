@@ -1,6 +1,6 @@
 :root {
   --ink: #111827; --mute: #6b7280; --soft: #f3f4f6; --line: #e5e7eb;
-  --accent: #f05032; --ok: #0f766e;
+  --accent: #2563eb; --ok: #0f766e;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; }
