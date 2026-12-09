@@ -32,3 +32,7 @@ test("diskon di atas batas", () => assert.strictEqual(hitungDiskon(200000), 2000
 test("kembalian", () => assert.strictEqual(hitungKembalian(12000, 20000), 8000));
 test("uang pas", () => assert.strictEqual(hitungKembalian(12000, 12000), 0));
 test("uang kurang error", () => assert.throws(() => hitungKembalian(12000, 10000)));
+// --- Kasus batas tambahan ---
+test("diskon sedikit di atas batas", () => assert.strictEqual(hitungDiskon(100001), 10000));
+test("subtotal jumlah desimal error", () => assert.throws(() => hitungSubtotal(3500, 1.5)));
+test("total keranjang kosong", () => assert.strictEqual(hitungTotal([]), 0));
