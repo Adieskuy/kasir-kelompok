@@ -54,7 +54,7 @@ function hitungDiskon(total) {
 // ==============================================================
 function hitungKembalian(totalBayar, uang) {
   if (uang < totalBayar) throw new Error("Uang pembayaran kurang");
-  return uang - totalBayar;
+  return uang + totalBayar;
 }
 
 // Agar bisa dipakai oleh pengujian di Node.js
