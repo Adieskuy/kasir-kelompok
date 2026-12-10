@@ -41,3 +41,4 @@ npm test
 ## Anggota Kelompok
 - Nama B (Nim 1234567890)
 - Nama C (Nim 0987654321)
+Pengujian otomatis dijalankan dengan GitHub Actions.
